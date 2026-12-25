@@ -1,0 +1,304 @@
+{
+  "cases": [
+    {
+      "case": "format_no_fields_present_ok",
+      "detail": "no transaction-specific field present: all optional",
+      "pass": true
+    },
+    {
+      "case": "format_all_six_optional_fields",
+      "detail": "macro lists exactly six fields, every one soeOPTIONAL",
+      "pass": true
+    },
+    {
+      "case": "gate_mptokensv1_off_tem_disabled",
+      "detail": "featureMPTokensV1 off -> temDISABLED",
+      "pass": true
+    },
+    {
+      "case": "gate_domain_without_permissioned_domains_disabled",
+      "detail": "DomainID present, PermissionedDomains off -> temDISABLED",
+      "pass": true
+    },
+    {
+      "case": "gate_domain_without_single_asset_vault_disabled",
+      "detail": "DomainID present, SingleAssetVault off -> temDISABLED",
+      "pass": true
+    },
+    {
+      "case": "gate_domain_with_both_features_passes",
+      "detail": "DomainID with both features on -> gate passes",
+      "pass": true
+    },
+    {
+      "case": "gate_mutable_without_dynamic_mpt_disabled",
+      "detail": "MutableFlags present, DynamicMPT off -> temDISABLED",
+      "pass": true
+    },
+    {
+      "case": "gate_mutable_with_dynamic_mpt_passes",
+      "detail": "MutableFlags with DynamicMPT on -> gate passes",
+      "pass": true
+    },
+    {
+      "case": "gate_main_off_precedes_extra_and_flags",
+      "detail": "main gate off masks extra-feature and flag failures",
+      "pass": true
+    },
+    {
+      "case": "gate_extra_precedes_flag_mask",
+      "detail": "extra-feature failure precedes invalid-flag check",
+      "pass": true
+    },
+    {
+      "case": "flags_zero_pass",
+      "detail": "flags=0 passes mask check",
+      "pass": true
+    },
+    {
+      "case": "flags_all_six_mpt_bits_pass",
+      "detail": "CanLock|RequireAuth|CanEscrow|CanTrade|CanTransfer|CanClawback (0x7e) passes",
+      "pass": true
+    },
+    {
+      "case": "flags_locked_bit_invalid",
+      "detail": "0x00000001 (lsfMPTLocked, intentionally omitted) invalid",
+      "pass": true
+    },
+    {
+      "case": "flags_bit7_invalid",
+      "detail": "flags=0x00000080, first bit above allowed set, invalid",
+      "pass": true
+    },
+    {
+      "case": "flags_universal_bits_pass",
+      "detail": "tfFullyCanonicalSig alone passes mask check",
+      "pass": true
+    },
+    {
+      "case": "flags_inner_batch_without_batch_feature_invalid",
+      "detail": "tfInnerBatchTxn with featureBatch off -> temINVALID_FLAG",
+      "pass": true
+    },
+    {
+      "case": "flags_all_bits_invalid",
+      "detail": "flags=0xFFFFFFFF -> temINVALID_FLAG",
+      "pass": true
+    },
+    {
+      "case": "preflight_mutable_absent_ok",
+      "detail": "MutableFlags absent -> no mutable check",
+      "pass": true
+    },
+    {
+      "case": "preflight_mutable_zero_invalid",
+      "detail": "MutableFlags present as 0 -> temINVALID_FLAG",
+      "pass": true
+    },
+    {
+      "case": "preflight_mutable_all_allowed_bits_ok",
+      "detail": "all eight allowed mutable bits together pass",
+      "pass": true
+    },
+    {
+      "case": "preflight_mutable_bit0_invalid",
+      "detail": "mutable bit 0x00000001 not in allowed set -> invalid",
+      "pass": true
+    },
+    {
+      "case": "preflight_mutable_metadata_bit_ok",
+      "detail": "mutable 0x00010000 (metadata) alone passes",
+      "pass": true
+    },
+    {
+      "case": "preflight_mutable_gap_bit_invalid",
+      "detail": "mutable 0x00000080 in the gap -> temINVALID_FLAG",
+      "pass": true
+    },
+    {
+      "case": "preflight_fee_zero_without_transfer_ok",
+      "detail": "fee 0 without CanTransfer passes (only fee>0 is gated)",
+      "pass": true
+    },
+    {
+      "case": "preflight_fee_one_without_transfer_malformed",
+      "detail": "fee 1 without tfMPTCanTransfer -> temMALFORMED",
+      "pass": true
+    },
+    {
+      "case": "preflight_fee_one_with_transfer_ok",
+      "detail": "fee 1 with tfMPTCanTransfer passes",
+      "pass": true
+    },
+    {
+      "case": "preflight_fee_max_with_transfer_ok",
+      "detail": "fee 50000 (maxTransferFee) with CanTransfer passes",
+      "pass": true
+    },
+    {
+      "case": "preflight_fee_above_max_bad_transfer_fee",
+      "detail": "fee 50001 -> temBAD_TRANSFER_FEE even with CanTransfer",
+      "pass": true
+    },
+    {
+      "case": "preflight_fee_above_max_precedes_transfer_check",
+      "detail": "fee 50001 without CanTransfer: bad-fee code wins",
+      "pass": true
+    },
+    {
+      "case": "preflight_domain_zero_malformed",
+      "detail": "DomainID zero -> temMALFORMED even with RequireAuth",
+      "pass": true
+    },
+    {
+      "case": "preflight_domain_without_require_auth_malformed",
+      "detail": "nonzero DomainID without tfMPTRequireAuth -> temMALFORMED",
+      "pass": true
+    },
+    {
+      "case": "preflight_domain_with_require_auth_ok",
+      "detail": "nonzero DomainID with tfMPTRequireAuth passes",
+      "pass": true
+    },
+    {
+      "case": "preflight_metadata_empty_malformed",
+      "detail": "metadata length 0 -> temMALFORMED",
+      "pass": true
+    },
+    {
+      "case": "preflight_metadata_max_ok",
+      "detail": "metadata length 1024 passes",
+      "pass": true
+    },
+    {
+      "case": "preflight_metadata_above_max_malformed",
+      "detail": "metadata length 1025 -> temMALFORMED",
+      "pass": true
+    },
+    {
+      "case": "preflight_max_amount_zero_malformed",
+      "detail": "MaximumAmount 0 -> temMALFORMED",
+      "pass": true
+    },
+    {
+      "case": "preflight_max_amount_at_63bit_max_ok",
+      "detail": "MaximumAmount 2^63-1 passes",
+      "pass": true
+    },
+    {
+      "case": "preflight_max_amount_above_63bit_malformed",
+      "detail": "MaximumAmount 2^63 -> temMALFORMED",
+      "pass": true
+    },
+    {
+      "case": "preflight_asset_scale_unchecked",
+      "detail": "AssetScale 0 and 255 both pass: no scale check in source",
+      "pass": true
+    },
+    {
+      "case": "preflight_order_mutable_before_fee",
+      "detail": "bad mutable flags and bad fee: temINVALID_FLAG first",
+      "pass": true
+    },
+    {
+      "case": "preflight_order_fee_before_domain_metadata_max",
+      "detail": "fee failure precedes domain, metadata, maximum checks",
+      "pass": true
+    },
+    {
+      "case": "preflight_order_domain_before_metadata_max",
+      "detail": "domain failure precedes metadata and maximum checks (same code, order by source position)",
+      "pass": true
+    },
+    {
+      "case": "generic_preclaim_failure_precedes_apply",
+      "detail": "generic check failure returned, create never runs",
+      "pass": true
+    },
+    {
+      "case": "inherited_preclaim_always_success",
+      "detail": "no own preclaim override; base returns tesSUCCESS",
+      "pass": true
+    },
+    {
+      "case": "apply_missing_account_tec_internal",
+      "detail": "account entry absent -> tecINTERNAL, no effects",
+      "pass": true
+    },
+    {
+      "case": "apply_prior_balance_below_reserve_insufficient",
+      "detail": "priorBalance below reserve(ownerCount+1) -> tecINSUFFICIENT_RESERVE",
+      "pass": true
+    },
+    {
+      "case": "apply_prior_balance_equal_reserve_ok",
+      "detail": "priorBalance equal to reserve passes (strict < check)",
+      "pass": true
+    },
+    {
+      "case": "apply_prior_balance_absent_skips_reserve_check",
+      "detail": "no priorBalance: reserve check skipped entirely",
+      "pass": true
+    },
+    {
+      "case": "apply_dir_insert_false_tec_dir_full",
+      "detail": "dirInsert fails -> tecDIR_FULL, no insert or increment",
+      "pass": true
+    },
+    {
+      "case": "apply_success_minimal_effects",
+      "detail": "minimal success: dir insert, issuance insert with flags 0, issuer, outstanding 0, owner node, sequence, owner +1",
+      "pass": true
+    },
+    {
+      "case": "apply_universal_flags_stripped_from_stored",
+      "detail": "stored sfFlags = tx flags & ~tfUniversal",
+      "pass": true
+    },
+    {
+      "case": "apply_all_optional_fields_copied",
+      "detail": "each present optional field is copied to the entry",
+      "pass": true
+    },
+    {
+      "case": "apply_absent_optional_fields_not_copied",
+      "detail": "absent optional fields add no copy effect",
+      "pass": true
+    },
+    {
+      "case": "apply_owner_count_zero_to_one",
+      "detail": "owner count 0 -> 1 on success",
+      "pass": true
+    },
+    {
+      "case": "apply_owner_count_five_to_six",
+      "detail": "owner count 5 -> 6 (increment is exactly 1)",
+      "pass": true
+    },
+    {
+      "case": "flow_full_success_end_to_end",
+      "detail": "gates, flags, preflight, preclaim, create all pass",
+      "pass": true
+    },
+    {
+      "case": "flow_preflight_failure_no_effects",
+      "detail": "preflight temMALFORMED propagates, create never runs",
+      "pass": true
+    },
+    {
+      "case": "never_deletes_or_transfers",
+      "detail": "success effects contain no deletion, transfer, or payment",
+      "pass": true
+    },
+    {
+      "case": "invariant_exactly_one_created_zero_deleted",
+      "detail": "create privilege invariant: one issuance created, none deleted",
+      "pass": true
+    }
+  ],
+  "digest": "7cb1aeac16733942d5a50d94500dbfe70a3ee1952542907a82dc554a093112a2",
+  "overall_pass": true,
+  "passed": 59,
+  "pin": "0085a1ff885d6a446369cf73a4430f75af22be55",
+  "total": 59
+}
